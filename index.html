@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Créez et imprimez vos étiquettes de crèche."><title>Atelier des étiquettes</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
+<body>
+<header><span class="mark" aria-hidden="true">Aa</span><div>Atelier des étiquettes<small>Crèche · Sieste et rangement</small></div></header>
+<main>
+<section class="intro"><div><h1>Créez vos étiquettes</h1><p>Ajoutez des prénoms, choisissez les pictogrammes, puis imprimez votre planche.</p></div><button id="print" class="primary">Imprimer / PDF</button></section>
+<nav class="modes" aria-label="Type de planche">
+<button id="labelMode" class="secondary" aria-pressed="true">Étiquettes</button>
+<button id="photoMode" class="secondary" aria-pressed="false">Photos passeport</button>
+</nav>
+<div class="layout">
+<section id="labelPanel" class="panel" aria-labelledby="edit"><div class="panelhead"><h2 id="edit">Vos étiquettes</h2><button type="button" id="import" class="secondary">Importer Excel</button><input type="file" id="file" accept=".xlsx" hidden></div>
+<p id="status" role="status">L’import du classeur reste dans votre navigateur.</p>
+<div id="importOptions" hidden><label>Feuille du classeur<select id="source"></select></label><button id="load" class="secondary">Ajouter la feuille</button></div>
+<form id="add"><label>Modèle<select id="kind"><option value="">Prénom ou texte libre</option><option value="teeth">Brosse à dents du jour</option></select></label><label>Un texte ou un prénom par ligne<textarea id="names" rows="3" placeholder="Ex. Camille"></textarea></label><label>Pictogramme ou photo<select id="icon"><option value="fille.webp">Fille</option><option value="garcon.webp">Garçon</option><option value="">Sans pictogramme</option><option value="photo">Photo personnelle</option></select></label><label id="labelPhotoField" hidden>Importer une photo<input type="file" id="labelPhoto" accept="image/jpeg,image/png,image/webp"><span id="labelPhotoName"></span></label><button class="primary">Ajouter</button></form>
+<div id="rows"></div><input type="file" id="rowPhoto" accept="image/jpeg,image/png,image/webp" hidden>
+</section>
+<section id="photoPanel" class="panel" aria-labelledby="photoHeading" hidden>
+<div class="panelhead"><h2 id="photoHeading">Photos passeport</h2></div>
+<div class="photoSources">
+<button type="button" id="takePhoto" class="primary">Prendre une photo</button>
+<button type="button" id="pickPhotos" class="secondary">Importer des photos</button>
+</div>
+<input type="file" id="cameraPhoto" accept="image/*" capture="environment" hidden>
+<input type="file" id="photos" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<p id="photoStatus" role="status">Format 35 × 45 mm · JPG, PNG ou WebP. Vos photos restent dans ce navigateur.</p>
+<p class="photoHelp">Après l’import, choisissez le nombre de copies sous chaque photo.</p>
+<div id="photoRows"></div>
+<template id="photoTemplate">
+<article class="photoCard">
+<div class="photoCardHead"><strong class="photoName"></strong><button type="button" class="remove">×</button></div>
+<div class="photoEditor">
+<div class="passportFrame"><img alt=""></div>
+<div class="photoControls">
+<label>Zoom<input type="range" min="1" max="3" step=".01" value="1" data-field="zoom"></label>
+<label>Position horizontale<input type="range" min="0" max="100" value="50" data-field="x"></label>
+<label>Position verticale<input type="range" min="0" max="100" value="50" data-field="y"></label>
+</div></div>
+<div class="photoCopies">
+<label>Nombre de copies<input type="number" min="1" max="999" step="1" value="1" data-field="copies"></label>
+<div class="copyActions">
+<button type="button" class="secondary" data-copy-action="less" aria-label="Retirer une copie">−</button>
+<button type="button" class="secondary" data-copy-action="more" aria-label="Ajouter une copie">+</button>
+</div>
+<button type="button" class="secondary" data-copy-action="sheet">Quantité pour une feuille A4</button>
+</div></article>
+</template>
+</section>
+<section class="preview" aria-labelledby="preview"><div class="panelhead"><h2 id="preview">Aperçu avant impression</h2><span id="count"></span></div>
+<div class="settings"><label>Orientation<select id="orientation"><option value="landscape">A4 paysage</option><option value="portrait">A4 portrait</option></select></label><label id="labelWidth">Largeur (mm)<input id="width" type="number" min="40" max="277" value="195"></label><label id="labelHeight">Hauteur (mm)<input id="height" type="number" min="20" max="190" value="39"></label><label class="check"><input id="border" type="checkbox" checked> Traits de découpe</label></div>
+<p id="hint"></p><div id="pages"></div>
+</section></div></main><style id="printSize"></style>
+</body></html>
